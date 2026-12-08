@@ -360,10 +360,10 @@
     "@types/semver": "^7.8.0",
     "@types/vscode": "1.146.0",
     "@vscode/vsce": "^4.1.1",
-    "cspell": "^10.6.0",
-    "dprint": "^0.65.0",
+    "cspell": "^10.7.0",
+    "dprint": "^0.66.1",
     "eslint": "10.16.0",
-    "globals": "^17.14.0",
+    "globals": "^17.15.0",
     "markdownlint-cli2": "^0.24.2",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0"
