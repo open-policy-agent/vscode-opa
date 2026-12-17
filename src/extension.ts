@@ -13,6 +13,7 @@ import {
   warnConfiguredPathMissing,
 } from "./binaries";
 import { toDecoration } from "./coverage";
+import { parseCoverageRun } from "./coverage-run";
 import { activateDebugger } from "./da/activate";
 import { consumeEvalSelectionCoverageFilter, evalSelection } from "./eval";
 import {
@@ -426,16 +427,16 @@ function activateCoverWorkspace(context: vscode.ExtensionContext) {
         },
       );
 
-      opa.run(
-        "opa",
-        args,
-        "",
-        (_, result) => {
-          setFileCoverage(result);
+      opa.runWithStatus("opa", args, "", (code: number, stderr: string, stdout: string) => {
+        const { report, error } = parseCoverageRun(code, stdout, stderr);
+        if (report !== undefined) {
+          setFileCoverage(report);
           showCoverageForWindow();
-        },
-        opaOutputShowError,
-      );
+        }
+        if (error !== undefined) {
+          opaOutputShowError(error);
+        }
+      });
     },
   );
 
