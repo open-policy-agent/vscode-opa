@@ -2,8 +2,8 @@ import * as vscode from "vscode";
 
 import { REGAL_CONFIG, resolveBinary } from "../binaries";
 import { existsSync, getInputPath } from "../extension";
-import { opaOutputChannel } from "../output";
 import * as opa from "./../opa";
+import { opaOutputChannel } from "../output";
 
 const minimumSupportedRegalVersion = "0.26.0";
 

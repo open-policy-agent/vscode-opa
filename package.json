@@ -377,5 +377,9 @@
     "id": "ab758a0c-5cb5-417e-99bf-12a6e16bb148",
     "publisherDisplayName": "Torin Sandall",
     "publisherId": "4052f3dc-ff54-4c3b-9ad2-44e7ac5b9f4d"
+  },
+  "allowScripts": {
+    "@vscode/vsce-sign@2.1.1": true,
+    "dprint@0.66.1": true
   }
 }
