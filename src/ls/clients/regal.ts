@@ -278,6 +278,44 @@ export async function activateRegal(
           next(uri, []);
         }
       },
+      window: {
+        showDocument: async (params, token, next) => {
+          const uri = vscode.Uri.parse(params.uri);
+          // Inject custom handling for 'roast' scheme documents, like `roast://dir/file.roast.json`. References to such
+          // documents may be provided by the language server as a way to point to Regal's AST representation of a file
+          // (e.g. following the example `file://dir/file.rego`). While this may not be the only way Regal references
+          // 'roast' documents, a `showDocument` request from the server is triggered specifically by the `source.show`
+          // code action, and rather than having a new tab take over the view completely in that case, this handling
+          // ensures that the AST JSON form is displayed side-by-side with the document from which the request was made
+          // (typically by right-clicking in the document and choosing "Source Action...")
+          if (!params.external && uri.scheme === "roast") {
+            try {
+              const doc = await vscode.workspace.openTextDocument(uri);
+              const selection = params.selection
+                ? new vscode.Range(
+                  params.selection.start.line,
+                  params.selection.start.character,
+                  params.selection.end.line,
+                  params.selection.end.character,
+                )
+                : undefined;
+              const options: vscode.TextDocumentShowOptions = {
+                viewColumn: vscode.ViewColumn.Beside,
+                preserveFocus: params.takeFocus === false,
+                preview: false,
+                ...(selection ? { selection } : {}),
+              };
+
+              await vscode.window.showTextDocument(doc, options);
+
+              return { success: true };
+            } catch {
+              return { success: false };
+            }
+          }
+          return next(params, token);
+        },
+      },
     },
   };
 

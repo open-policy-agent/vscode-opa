@@ -2,12 +2,8 @@
   "compilerOptions": {
     "module": "commonjs",
     "target": "es2020",
-    "lib": [
-      "es2020"
-    ],
-    "types": [
-      "node"
-    ],
+    "lib": ["es2020"],
+    "types": ["node"],
     "outDir": "out",
     "sourceMap": true,
     "rootDir": "src",
@@ -15,16 +11,15 @@
 
     "strict": true,
 
+    "allowUnreachableCode": false,
+    "allowUnusedLabels": false,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noImplicitReturns": true,
+    "noImplicitOverride": true,
     "noFallthroughCasesInSwitch": true,
-    "allowUnreachableCode": false,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true
   },
-  "exclude": [
-    "node_modules",
-    ".vscode-test"
-  ]
+  "exclude": ["node_modules", ".vscode-test"]
 }
